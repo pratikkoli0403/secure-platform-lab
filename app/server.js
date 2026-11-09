@@ -61,6 +61,7 @@ app.get('/metrics', async (req, res) => {
   res.end(await register.metrics());
 });
 
+
 app.use((req, res) => {
   res.status(404).json({
       error: 'Not Found',
@@ -69,7 +70,7 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error(err);
+  console.error('[APPLICATION ERROR]', err.stack || err.message);
 
   res.status(500).json({
       error: 'Internal Server Error',
