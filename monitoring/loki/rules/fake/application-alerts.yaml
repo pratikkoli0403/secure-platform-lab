@@ -1,0 +1,13 @@
+groups:
+  - name: application-errors
+    interval: 1m
+    rules:
+      - alert: ApplicationExceptionDetected
+        expr: |
+          sum(count_over_time({container=~".*app.*"} |= "[APPLICATION ERROR]" [1m])) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application exception detected"
+          description: "An application exception was logged by the Secure Platform application."

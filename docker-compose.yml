@@ -69,6 +69,7 @@ services:
     volumes:
       -  ./monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
       -  loki_data:/loki
+      -  ./monitoring/loki/rules:/loki/rules:ro
     logging: *default-logging
 
   alloy:
